@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prince Coaching — Learn Skills, Ace Exams & Grow</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='55%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 27l5-9 9 6 9-6 5 9z' fill='%23fbbf24'/%3E%3Cpath d='M16 32c5-2 11-1 16 3 5-4 11-5 16-3v17c-5-2-11-1-16 3-5-4-11-5-16-3z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-light: #eef2ff;
+      --secondary: #7c3aed;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --danger: #ef4444;
+      --bg: #f5f7ff;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 12px 28px -6px rgba(79, 70, 229, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 24px 48px -12px rgba(79, 70, 229, 0.2), 0 8px 20px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 10% 0%, rgba(79, 70, 229, 0.06) 0px, transparent 45%),
+        radial-gradient(at 90% 15%, rgba(6, 182, 212, 0.06) 0px, transparent 45%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar & Brand */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .brand-text { background: linear-gradient(135deg, #0f172a, #312e81); -webkit-background-clip: text; -webkit-text-fill-color: transparent; transition: filter 0.25s ease; }
+
+    .brand-accent {
+      background: linear-gradient(120deg, #4f46e5, #7c3aed, #ec4899, #06b6d4, #4f46e5);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 5.5s ease infinite;
+    }
+
+    .brand:hover .brand-text { filter: drop-shadow(0 4px 12px rgba(79, 70, 229, 0.28)); }
+    .footer-brand .brand-text { background: none; -webkit-text-fill-color: #fff; color: #fff; }
+    .footer-brand .brand-accent { background: linear-gradient(120deg, #38bdf8, #a78bfa, #fbbf24, #38bdf8); background-size: 240% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .brand-badge {
+      position: relative;
+      overflow: hidden;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.38);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .brand-badge::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform 0.55s ease;
+    }
+
+    .brand:hover .brand-badge::after,
+    .footer-brand:hover .brand-badge::after { transform: translateX(120%); }
+    .brand:hover .brand-badge { transform: rotate(-6deg) scale(1.06); box-shadow: 0 10px 22px rgba(124, 58, 237, 0.4); }
+    .brand-badge svg { width: 22px; height: 22px; display: block; }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; font-weight: 600; font-size: 0.95rem; color: var(--text-muted); }
+    .nav-links a { position: relative; padding: 4px 0; transition: color 0.2s ease; }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .nav-demo-link { display: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.42); }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+    }
+
+    .btn-primary:hover { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); transform: translateY(-2px); box-shadow: 0 12px 26px -4px rgba(124, 58, 237, 0.48); }
+    .btn-primary:hover::after { left: 140%; }
+    .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); transform: translateY(-1px); }
+    .btn-soft { background: linear-gradient(135deg, #eef2ff, #ecfeff); color: var(--primary-dark); border: 1px solid rgba(79, 70, 229, 0.14); }
+    .btn-soft:hover { background: linear-gradient(135deg, #e0e7ff, #cffafe); transform: translateY(-1px); }
+
+    .cart-btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .cart-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); box-shadow: 0 6px 14px -4px rgba(79, 70, 229, 0.2); }
+    .cart-count { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .cart-count.pop { animation: badgePop 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.13), transparent 42%),
+        radial-gradient(circle at 12% 80%, rgba(6, 182, 212, 0.12), transparent 42%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(245, 247, 255, 0.4));
+    }
+
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #eef2ff, #ecfeff);
+      border: 1px solid rgba(79, 70, 229, 0.18);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08);
+    }
+
+    .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--success); animation: pulseRing 2s infinite; }
+    .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.35rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 18px; }
+
+    .hero h1 .hero-brand {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 6px;
+      background: linear-gradient(120deg, #4f46e5, #7c3aed, #ec4899, #06b6d4, #4f46e5);
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 8px 20px rgba(79, 70, 229, 0.24));
+      animation: gradientFlow 5.5s ease infinite;
+    }
+
+    .hero h1 .hero-brand::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4f46e5, #ec4899, #06b6d4);
+      background-size: 200% auto;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+      animation: gradientFlow 5.5s ease infinite;
+    }
+
+    .hero p { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 28px; max-width: 560px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 32px; padding-top: 24px; border-top: 1px solid rgba(79, 70, 229, 0.14); }
+    .stat-item strong { display: block; font-size: 1.45rem; font-weight: 800; background: linear-gradient(135deg, var(--text), var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat-item span { font-size: 0.86rem; color: var(--text-muted); }
+
+    .hero-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid rgba(79, 70, 229, 0.15);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hero-card::before,
+    .contact-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+    }
+
+    .hero-card:hover { transform: translateY(-4px); box-shadow: 0 28px 54px -14px rgba(79, 70, 229, 0.28); }
+    .featured-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #047857; background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+    .hero-photo-wrap { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; margin-bottom: 16px; background: #1e1b4b; box-shadow: 0 12px 26px -8px rgba(30, 27, 75, 0.35); }
+    .hero-books-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .hero-card:hover .hero-books-img { transform: scale(1.04); }
+    .hero-photo-badge { position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.22); color: #fde68a; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; }
+    .hero-track-info { margin-bottom: 14px; }
+    .hero-track-info h3 { font-size: 1.16rem; font-weight: 800; line-height: 1.3; }
+    .hero-track-info p { color: var(--text-muted); font-size: 0.88rem; margin: 4px 0 0; }
+    .perk-list { list-style: none; display: grid; gap: 10px; margin-bottom: 20px; font-size: 0.92rem; }
+    .perk-list li { display: flex; align-items: center; gap: 10px; }
+    .check { width: 20px; height: 20px; border-radius: 50%; background: #dcfce7; color: #15803d; display: inline-grid; place-items: center; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; }
+
+    /* Sections & Controls */
+    section { padding: 64px 0; }
+    section[id] { scroll-margin-top: 84px; }
+    .section-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px; }
+    .section-header h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: -0.02em; }
+    .section-header p { color: var(--text-muted); max-width: 540px; }
+    .controls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .category-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn { padding: 8px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); transition: all 0.22s ease; }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); transform: translateY(-1px); }
+    .tab-btn.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); border-color: transparent; color: #fff; box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.4); }
+
+    .search-box { position: relative; min-width: 260px; flex: 0 1 320px; }
+    .search-box input { width: 100%; padding: 10px 14px 10px 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 0.9rem; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14); }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Courses */
+    .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+      animation: cardReveal 0.42s ease both;
+    }
+
+    .course-card:nth-child(2) { animation-delay: 0.04s; }
+    .course-card:nth-child(3) { animation-delay: 0.08s; }
+    .course-card:nth-child(4) { animation-delay: 0.12s; }
+    .course-card:nth-child(5) { animation-delay: 0.16s; }
+    .course-card:nth-child(6) { animation-delay: 0.2s; }
+    .course-card:hover { transform: translateY(-6px); border-color: rgba(79, 70, 229, 0.35); box-shadow: var(--shadow-lg); }
+
+    .course-thumb { position: relative; overflow: hidden; height: 150px; padding: 18px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+    .course-thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%); transform: translateX(-110%); transition: transform 0.65s ease; pointer-events: none; }
+    .course-card:hover .course-thumb::after { transform: translateX(110%); }
+    .course-thumb-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.24); backdrop-filter: blur(6px); }
+
+    .course-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .course-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px; }
+    .rating { color: #d97706; font-weight: 700; }
+    .course-title { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; cursor: pointer; transition: color 0.2s ease; }
+    .course-title:hover { color: var(--primary); }
+    .course-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; flex: 1; }
+    .course-instructor { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 16px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .course-instructor strong { color: var(--text); }
+    .course-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .price-wrap { display: flex; align-items: baseline; gap: 8px; }
+    .price-now { font-size: 1.2rem; font-weight: 800; }
+    .price-old { font-size: 0.85rem; color: var(--text-muted); text-decoration: line-through; }
+    .card-btns { display: flex; gap: 8px; }
+
+    /* Why Us & Testimonials */
+    #why-us {
+      background:
+        radial-gradient(circle at 15% 50%, rgba(79, 70, 229, 0.06), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.07), transparent 45%),
+        linear-gradient(180deg, #ffffff, #f5f7ff);
+      border-top: 1px solid rgba(79, 70, 229, 0.07);
+      border-bottom: 1px solid rgba(79, 70, 229, 0.07);
+    }
+
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .feature-card, .testimonial-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+    .feature-card:hover { transform: translateY(-5px); border-color: rgba(79, 70, 229, 0.28); box-shadow: var(--shadow); }
+    .feature-icon { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, #eef2ff, #e0e7ff); color: var(--primary); display: grid; place-items: center; font-size: 1.25rem; font-weight: 800; margin-bottom: 16px; box-shadow: 0 6px 14px -4px rgba(79, 70, 229, 0.22); }
+    .feature-card:nth-child(2) .feature-icon { background: linear-gradient(135deg, #ecfeff, #cffafe); color: #0891b2; box-shadow: 0 6px 14px -4px rgba(6, 182, 212, 0.25); }
+    .feature-card:nth-child(3) .feature-icon { background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #059669; box-shadow: 0 6px 14px -4px rgba(16, 185, 129, 0.25); }
+    .feature-card:nth-child(4) .feature-icon { background: linear-gradient(135deg, #fffbeb, #fef3c7); color: #d97706; box-shadow: 0 6px 14px -4px rgba(245, 158, 11, 0.25); }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .testimonial-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; overflow: hidden; }
+    .testimonial-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--accent)); opacity: 0; transition: opacity 0.25s ease; }
+    .testimonial-card:hover { transform: translateY(-4px); border-color: rgba(79, 70, 229, 0.28); box-shadow: var(--shadow); }
+    .testimonial-card:hover::before { opacity: 1; }
+    .testimonial-card p { font-size: 0.94rem; }
+    .student-info { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 0.9rem; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.28); }
+    .testimonial-card:nth-child(2) .avatar { background: linear-gradient(135deg, #0891b2, #2563eb); }
+    .testimonial-card:nth-child(3) .avatar { background: linear-gradient(135deg, #059669, #06b6d4); }
+    .student-info strong { display: block; font-size: 0.92rem; }
+    .student-info span { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* FAQ & Contact */
+    #faq { background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(238, 242, 255, 0.65)); }
+    .split-section { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .faq-item.open { border-color: rgba(79, 70, 229, 0.35); box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.14); }
+    .faq-q { width: 100%; text-align: left; padding: 16px 18px; font-weight: 700; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; transition: color 0.2s ease; }
+    .faq-item.open .faq-q { color: var(--primary); }
+    .faq-a { display: none; padding: 0 18px 16px; font-size: 0.9rem; color: var(--text-muted); }
+    .faq-item.open .faq-a { display: block; animation: fadeDown 0.22s ease; }
+
+    .contact-box { position: relative; background: var(--surface); border: 1px solid rgba(79, 70, 229, 0.16); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); overflow: hidden; }
+    .contact-box h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
+    .contact-box > p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px; }
+    .direct-contact { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .direct-contact a { display: inline-flex; align-items: center; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); font-size: 0.8rem; font-weight: 600; transition: all 0.2s ease; }
+    .direct-contact a:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+    .send-target-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; text-align: center; }
+    .send-target-note strong { color: var(--text); }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.92rem; background: #fff; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
+
+    .status-msg { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; display: none; }
+    .status-msg.success { display: block; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .status-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .status-action-btn { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; background: #fff; color: #047857; border: 1px solid #6ee7b7; transition: all 0.2s ease; }
+    .status-action-btn:hover { background: #047857; color: #fff; border-color: #047857; }
+
+    /* Footer */
+    footer { position: relative; background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 60%, #0f172a 100%); color: #cbd5e1; padding: 52px 0 28px; margin-top: 40px; }
+    footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent)); }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .footer-brand { color: #fff; font-size: 1.25rem; font-weight: 800; margin-bottom: 10px; display: inline-flex; align-items: center; gap: 10px; }
+    footer h4 { color: #fff; font-size: 0.95rem; margin-bottom: 12px; }
+    footer ul { list-style: none; display: grid; gap: 8px; font-size: 0.88rem; }
+    footer a:hover { color: #fff; }
+    .footer-bottom { padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.84rem; color: #94a3b8; }
+
+    /* Drawer, Modal & Toast */
+    .backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(3px); z-index: 60; display: none; }
+    .backdrop.open { display: block; }
+    .drawer { position: fixed; top: 0; right: -440px; width: 100%; max-width: 430px; height: 100vh; background: var(--surface); z-index: 70; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; transition: right 0.28s ease; }
+    .drawer.open { right: 0; }
+    .drawer-header { padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-header h3 { font-size: 1.15rem; font-weight: 800; }
+    .close-btn { width: 34px; height: 34px; border-radius: 8px; background: var(--bg); font-size: 1.1rem; font-weight: 700; }
+    .drawer-body { padding: 20px; flex: 1; overflow-y: auto; }
+    .cart-empty { text-align: center; padding: 48px 16px; color: var(--text-muted); }
+    .cart-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; }
+    .cart-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+    .cart-item span { font-size: 0.85rem; color: var(--text-muted); }
+    .remove-link { color: var(--danger); font-size: 0.82rem; font-weight: 600; }
+    .promo-row { display: flex; gap: 8px; margin: 14px 0; }
+    .promo-row input { flex: 1; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.88rem; text-transform: uppercase; }
+    .summary-box { background: var(--bg); padding: 14px; border-radius: 12px; margin-top: 12px; }
+    .summary-line { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
+    .summary-total { display: flex; justify-content: space-between; font-size: 1.08rem; font-weight: 800; padding-top: 8px; border-top: 1px solid var(--border); }
+    .drawer-footer { padding: 18px 20px; border-top: 1px solid var(--border); }
+
+    .modal { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal.open { display: flex; }
+    .modal-card { background: var(--surface); border: 1px solid rgba(79, 70, 229, 0.14); border-radius: 18px; width: 100%; max-width: 620px; max-height: 88vh; overflow-y: auto; padding: 26px; box-shadow: var(--shadow-lg); animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    .module-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: var(--bg); }
+    .module-item strong { display: block; font-size: 0.92rem; margin-bottom: 3px; }
+    .module-item span { font-size: 0.84rem; color: var(--text-muted); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 95;
+      opacity: 0;
+      box-shadow: var(--shadow-lg);
+      transition: all 0.25s ease;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* Animations */
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    @keyframes gradientFlow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes cardReveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes modalPop { from { opacity: 0; transform: scale(0.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes badgePop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+    .mobile-menu-btn { display: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: all 0.2s ease; }
+    .mobile-menu-btn:hover, .mobile-menu-btn[aria-expanded="true"] { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .courses-grid, .testimonials-grid, .split-section, .footer-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-inner { position: relative; height: 64px; gap: 10px; }
+      .mobile-menu-btn { display: inline-flex; }
+      .nav-links { display: none; flex-direction: column; align-items: stretch; position: absolute; top: calc(100% + 8px); right: 0; min-width: 190px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 8px; gap: 2px; z-index: 60; }
+      .nav-links.open { display: flex; animation: fadeDown 0.18s ease; }
+      .nav-links a { padding: 10px 14px; border-radius: 9px; color: var(--text); font-size: 0.92rem; }
+      .nav-links a::after { display: none; }
+      .nav-links a:hover { background: var(--primary-light); color: var(--primary); }
+      section[id] { scroll-margin-top: 76px; }
+    }
+
+    @media (max-width: 560px) {
+      .container { padding: 0 12px; }
+      .nav-inner { height: 58px; gap: 6px; }
+      .brand { font-size: 0.88rem; gap: 6px; white-space: nowrap; flex-shrink: 0; }
+      .brand-badge { width: 26px; height: 26px; border-radius: 7px; }
+      .brand-badge svg { width: 16px; height: 16px; }
+      .nav-actions { gap: 6px; }
+      .nav-actions .btn, .nav-actions .cart-btn { padding: 5px 8px; font-size: 0.74rem; gap: 4px; border-radius: 8px; white-space: nowrap; }
+      .cart-count { padding: 1px 6px; font-size: 0.7rem; }
+      .mobile-menu-btn { width: 30px; height: 30px; border-radius: 8px; }
+      .pill { font-size: 0.74rem; padding: 5px 12px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 20px; }
+    }
+
+    @media (max-width: 430px) {
+      .nav-demo-btn { display: none; }
+      .nav-links .nav-demo-link { display: block; width: 100%; text-align: left; padding: 10px 14px; border-radius: 9px; color: var(--primary); font-weight: 700; font-size: 0.92rem; }
+      .nav-links .nav-demo-link:hover { background: var(--primary-light); }
+      .brand { font-size: 1rem; gap: 8px; }
+      .brand-badge { width: 30px; height: 30px; border-radius: 8px; }
+      .brand-badge svg { width: 18px; height: 18px; }
+      .nav-actions .cart-btn { padding: 6px 10px; font-size: 0.8rem; }
+      .mobile-menu-btn { width: 34px; height: 34px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <svg style="display: none;" aria-hidden="true">
+    <symbol id="brand-emblem" viewBox="0 0 64 64">
+      <path d="M16 25l6-11 10 7 10-7 6 11z" fill="#fbbf24"/>
+      <path d="M13 31c6-2.5 13-1.2 19 3.5 6-4.7 13-6 19-3.5v20c-6-2.5-13-1.2-19 3.5-6-4.7-13-6-19-3.5V31z" fill="#ffffff"/>
+      <path d="M32 34.5v20" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-badge"><svg aria-hidden="true"><use href="#brand-emblem"/></svg></div>
+        <span class="brand-text">Prince <span class="brand-accent">Coaching</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#courses">Courses</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="nav-demo-link" onclick="toggleMobileMenu(false); openModal('demoModal', 'demoStatus');">Free Demo</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline nav-demo-btn" onclick="openModal('demoModal', 'demoStatus')">Free Demo</button>
+        <button class="cart-btn" onclick="toggleCart(true)">
+          <span>Cart</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="More navigation links" aria-expanded="false" aria-controls="navLinks" onclick="toggleMobileMenu()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5" r="2"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+            <circle cx="12" cy="19" r="2"></circle>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Admissions Open • Live + Recorded Batches</div>
+          <h1>Master High-Demand Skills &amp; Crack Exams with <span class="hero-brand">Prince Coaching</span></h1>
+          <p>Structured batches, practical assignments, doubt-clearing sessions, and exam-focused mentorship designed to take you from fundamentals to real confidence.</p>
+          <div class="hero-cta">
+            <a href="#courses" class="btn btn-primary">Explore Courses</a>
+            <button class="btn btn-soft" onclick="openModal('demoModal', 'demoStatus')">Book a Free Demo Class</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item"><strong>14,500+</strong><span>Enrolled Learners</span></div>
+            <div class="stat-item"><strong>4.9 ★</strong><span>Average Course Rating</span></div>
+            <div class="stat-item"><strong>100%</strong><span>Doubt Support &amp; Notes</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <span class="featured-tag">Trending Batch • Books &amp; Notes Included</span>
+          <div class="hero-photo-wrap">
+            <img src="assets/prince-coaching-books.jpg" alt="Stack of study and exam preparation books featuring Prince Coaching on a warm desk" class="hero-books-img" />
+            <span class="hero-photo-badge">Prince Coaching Library</span>
+          </div>
+          <div class="hero-track-info">
+            <h3>Complete Full-Stack &amp; Job-Ready Track</h3>
+            <p>Live weekend mentorship + lifetime recording access</p>
+          </div>
+          <ul class="perk-list">
+            <li><span class="check">✓</span> Step-by-step HD lessons &amp; downloadable PDF notes</li>
+            <li><span class="check">✓</span> Weekly practice tests &amp; real mini-projects</li>
+            <li><span class="check">✓</span> Certificate of completion included</li>
+          </ul>
+          <button class="btn btn-primary" style="width: 100%;" onclick="addToCart(1)">
+            Enroll Now — ₹2,499 <span style="opacity:0.75; text-decoration:line-through; font-weight:500;">₹4,999</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Popular Courses &amp; Batches</h2>
+            <p>Pick a course to view the full syllabus, add it to your cart, and enroll in seconds.</p>
+          </div>
+        </div>
+        <div class="controls-bar">
+          <div class="category-tabs" id="categoryTabs">
+            <button class="tab-btn active" data-cat="All">All Courses</button>
+            <button class="tab-btn" data-cat="Coding">Coding &amp; Tech</button>
+            <button class="tab-btn" data-cat="Govt Exams">Govt &amp; Competitive</button>
+            <button class="tab-btn" data-cat="Communication">English &amp; Skills</button>
+            <button class="tab-btn" data-cat="Creative">Design &amp; Media</button>
+          </div>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="courseSearch" placeholder="Search courses, topics, or mentors..." />
+          </div>
+        </div>
+        <div class="courses-grid" id="coursesGrid"></div>
+      </div>
+    </section>
+
+    <section id="why-us">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Why Students Choose Prince Coaching</h2>
+            <p>Built around clarity, consistency, and practical mastery rather than overwhelming theory.</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card"><div class="feature-icon">01</div><h3>Beginner-Friendly Clarity</h3><p>Every topic starts from ground zero with plain-language explanations and real examples.</p></div>
+          <div class="feature-card"><div class="feature-icon">02</div><h3>Structured Study Material</h3><p>Concise revision sheets, practice sets, and module roadmaps keep your preparation on track.</p></div>
+          <div class="feature-card"><div class="feature-icon">03</div><h3>Active Doubt Resolution</h3><p>Never stay stuck on a concept or error—get clear guidance during live &amp; scheduled sessions.</p></div>
+          <div class="feature-card"><div class="feature-icon">04</div><h3>Flexible Self-Paced Access</h3><p>Rewatch lessons anytime on mobile or desktop and learn around your college or work schedule.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>What Our Students Say</h2>
+            <p>Real feedback from learners who joined batches at Prince Coaching.</p>
+          </div>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <p>"The way complex concepts are broken down into small steps made web development easy to follow. I built three solid projects by the end of the course."</p>
+            <div class="student-info"><div class="avatar">AK</div><div><strong>Aman Kumar</strong><span>Web Development Batch</span></div></div>
+          </div>
+          <div class="testimonial-card">
+            <p>"Daily practice sets and speed tricks for quant and reasoning helped me improve my mock test scores noticeably within two months."</p>
+            <div class="student-info"><div class="avatar">PS</div><div><strong>Pooja Sharma</strong><span>SSC &amp; Banking Foundation</span></div></div>
+          </div>
+          <div class="testimonial-card">
+            <p>"Spoken English and interview practice sessions gave me the confidence to speak naturally without hesitation. Totally worth the fee."</p>
+            <div class="student-info"><div class="avatar">RV</div><div><strong>Rohit Verma</strong><span>Spoken English &amp; Interview Prep</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container split-section">
+        <div>
+          <div class="section-header" style="margin-bottom: 20px;">
+            <div><h2>Frequently Asked Questions</h2></div>
+          </div>
+          <div class="faq-list" id="faqList">
+            <div class="faq-item open">
+              <button class="faq-q" onclick="toggleFaq(this)"><span>How do I access my course after purchasing?</span><span>−</span></button>
+              <div class="faq-a">Once your enrollment is confirmed, you receive instant batch onboarding details, lesson access, and downloadable study materials.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)"><span>Can I apply a discount coupon code at checkout?</span><span>+</span></button>
+              <div class="faq-a">Yes! Open your cart and enter promo code <strong>PRINCE20</strong> to get an instant 20% discount on your order.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)"><span>Do I get a certificate after completing a course?</span><span>+</span></button>
+              <div class="faq-a">Yes, every learner who completes the course modules and assignments receives a Prince Coaching completion certificate.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)"><span>Can I attend a free demo before enrolling?</span><span>+</span></button>
+              <div class="faq-a">Of course. Click the "Free Demo" button in the menu or fill out the inquiry form on the right to reserve a demo session.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-box" id="contact">
+          <h3>Need Guidance Choosing a Course?</h3>
+          <p>Leave your details and our counseling team at Prince Coaching will help you pick the right batch.</p>
+          <div class="direct-contact">
+            <a href="tel:+919315215104">Call: +91 93152 15104</a>
+            <a href="https://wa.me/919315215104" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="mailto:princegaur110086@gmail.com">princegaur110086@gmail.com</a>
+          </div>
+          <form id="inquiryForm" onsubmit="submitInquiry(event)">
+            <div class="form-group">
+              <label for="inqName">Full Name</label>
+              <input type="text" id="inqName" required placeholder="Enter your name" />
+            </div>
+            <div class="form-group">
+              <label for="inqPhone">Phone or Email</label>
+              <input type="text" id="inqPhone" required placeholder="e.g. +91 98765 43210 or you@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="inqCourse">Interested Course</label>
+              <select id="inqCourse">
+                <option value="Full-Stack Web & Coding">Full-Stack Web &amp; Coding</option>
+                <option value="Python & Data Analytics">Python &amp; Data Analytics</option>
+                <option value="SSC & Competitive Exam Prep">SSC &amp; Competitive Exam Prep</option>
+                <option value="Spoken English & Personality">Spoken English &amp; Personality</option>
+                <option value="UI/UX & Graphic Design">UI/UX &amp; Graphic Design</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inqMsg">Your Goal / Question (Optional)</label>
+              <textarea id="inqMsg" rows="2" placeholder="Tell us about your target exam or career goal..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Request a Free Callback</button>
+            <p class="send-target-note">Send to <strong>+91 93152 15104</strong> (WhatsApp) or <strong>princegaur110086@gmail.com</strong></p>
+            <div class="status-msg" id="inquiryStatus"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="footer-brand">
+            <span class="brand-badge" style="width:32px; height:32px; border-radius:9px;">
+              <svg aria-hidden="true" style="width:19px; height:19px;"><use href="#brand-emblem"/></svg>
+            </span>
+            <span class="brand-text">Prince <span class="brand-accent">Coaching</span></span>
+          </a>
+          <p style="font-size: 0.9rem; max-width: 340px;">Affordable, structured, and result-oriented courses for students, job seekers, and aspiring creators.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#courses">All Courses</a></li>
+            <li><a href="#why-us">Why Prince Coaching</a></li>
+            <li><a href="#reviews">Student Reviews</a></li>
+            <li><a href="#faq">FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Admissions &amp; Support</h4>
+          <ul>
+            <li>Email: <a href="mailto:princegaur110086@gmail.com">princegaur110086@gmail.com</a></li>
+            <li>Phone: <a href="tel:+919315215104">+91 93152 15104</a></li>
+            <li>WhatsApp: <a href="https://wa.me/919315215104" target="_blank" rel="noopener noreferrer">+91 93152 15104</a></li>
+            <li>Hours: Mon–Sat, 9:00 AM – 8:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Prince Coaching. All rights reserved.</span>
+        <span>Use code <strong>PRINCE20</strong> for 20% off in cart</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="backdrop" onclick="closeAllOverlays()"></div>
+
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <h3>Your Course Cart</h3>
+      <button class="close-btn" onclick="toggleCart(false)">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-footer" id="cartFooter" style="display: none;">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (try PRINCE20)" />
+        <button class="btn btn-soft" onclick="applyPromo()">Apply</button>
+      </div>
+      <div id="promoFeedback" style="font-size: 0.8rem; margin-bottom: 6px; color: var(--success); font-weight: 600;"></div>
+      <div class="summary-box">
+        <div class="summary-line"><span>Subtotal</span><span id="subtotalText">₹0</span></div>
+        <div class="summary-line" id="discountRow" style="display: none; color: var(--success); font-weight: 600;"><span>Discount (20%)</span><span id="discountText">-₹0</span></div>
+        <div class="summary-total"><span>Total Payable</span><span id="totalText">₹0</span></div>
+      </div>
+      <button class="btn btn-primary" style="width: 100%; margin-top: 14px;" onclick="openCheckoutModal()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <div class="modal" id="syllabusModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px;">
+        <div>
+          <span id="sylCategory" class="pill" style="margin-bottom:6px;"></span>
+          <h3 id="sylTitle" style="font-size:1.35rem; font-weight:800;"></h3>
+          <p id="sylInstructor" style="font-size:0.88rem; color:var(--text-muted);"></p>
+        </div>
+        <button class="close-btn" onclick="closeModal('syllabusModal')">✕</button>
+      </div>
+      <p id="sylDesc" style="font-size:0.94rem; color:var(--text-muted); margin-bottom:18px;"></p>
+      <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:10px;">Course Modules</h4>
+      <div id="sylModules"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+        <strong id="sylPrice" style="font-size:1.25rem; font-weight:800;"></strong>
+        <button class="btn btn-primary" id="sylAddBtn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="demoModal">
+    <div class="modal-card" style="max-width: 460px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-size:1.25rem; font-weight:800;">Book a Free Demo Session</h3>
+        <button class="close-btn" onclick="closeModal('demoModal')">✕</button>
+      </div>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">Experience Prince Coaching teaching style before you enroll.</p>
+      <div class="direct-contact" style="margin-bottom: 14px;">
+        <a href="tel:+919315215104">Call: +91 93152 15104</a>
+        <a href="https://wa.me/919315215104" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="mailto:princegaur110086@gmail.com">princegaur110086@gmail.com</a>
+      </div>
+      <form id="demoForm" onsubmit="submitDemo(event)">
+        <div class="form-group"><label for="demoName">Your Name</label><input type="text" id="demoName" required placeholder="Enter your name" /></div>
+        <div class="form-group"><label for="demoContact">Mobile Number or Email</label><input type="text" id="demoContact" required placeholder="Enter mobile or email" /></div>
+        <div class="form-group">
+          <label for="demoBatch">Select Demo Batch</label>
+          <select id="demoBatch">
+            <option>Full-Stack Web Development</option>
+            <option>Python &amp; Data Analytics</option>
+            <option>SSC &amp; Competitive Quant/Reasoning</option>
+            <option>Spoken English &amp; Confidence</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Free Demo</button>
+        <p class="send-target-note">Send to <strong>+91 93152 15104</strong> (WhatsApp) or <strong>princegaur110086@gmail.com</strong></p>
+        <div class="status-msg" id="demoStatus"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card" style="max-width: 480px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="font-size:1.25rem; font-weight:800;">Complete Enrollment</h3>
+        <button class="close-btn" onclick="closeModal('checkoutModal')">✕</button>
+      </div>
+      <form id="checkoutForm" onsubmit="completeOrder(event)">
+        <div class="form-group"><label for="stuName">Student Full Name</label><input type="text" id="stuName" required placeholder="Your full name" /></div>
+        <div class="form-group"><label for="stuEmail">Email Address (for Course Access &amp; Receipt)</label><input type="email" id="stuEmail" required placeholder="student@example.com" /></div>
+        <div class="form-group">
+          <label for="payMethod">Preferred Payment Method</label>
+          <select id="payMethod">
+            <option>UPI (GPay / PhonePe / Paytm)</option>
+            <option>Debit / Credit Card</option>
+            <option>Net Banking</option>
+          </select>
+        </div>
+        <div class="summary-box" style="margin-bottom: 16px;">
+          <div class="summary-total"><span>Amount to Pay</span><span id="checkoutTotal">₹0</span></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Pay &amp; Enroll Now</button>
+        <div class="status-msg" id="checkoutStatus"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const courses = [
+      {
+        id: 1, title: "Full-Stack Web Development Bootcamp", category: "Coding", level: "Beginner to Pro", duration: "16 Weeks", rating: "4.9", students: "4,200+", price: 2499, oldPrice: 4999, instructor: "Prince & Tech Mentors", gradient: "linear-gradient(135deg, #4f46e5, #0ea5e9)",
+        desc: "Build responsive websites and full-stack web apps using HTML, CSS, JavaScript, APIs, and modern deployment workflows.",
+        modules: [
+          { title: "Module 1: Modern HTML5, CSS3 & Responsive Layouts", info: "Flexbox, Grid, animations, and mobile-first UI" },
+          { title: "Module 2: JavaScript Essentials & DOM Mastery", info: "ES6+, async/await, fetch APIs, and interactive state" },
+          { title: "Module 3: Backend, Databases & Deployment", info: "REST APIs, CRUD apps, Git, and live hosting" }
+        ]
+      },
+      {
+        id: 2, title: "Python Programming & Data Analytics", category: "Coding", level: "Beginner", duration: "10 Weeks", rating: "4.8", students: "3,100+", price: 1799, oldPrice: 3499, instructor: "Ananya Verma", gradient: "linear-gradient(135deg, #0284c7, #10b981)",
+        desc: "Learn Python from scratch, automate tasks, clean datasets, and create visual insights with hands-on exercises.",
+        modules: [
+          { title: "Module 1: Python Core & Problem Solving", info: "Variables, loops, functions, lists, dictionaries" },
+          { title: "Module 2: Working with Data & Files", info: "CSV/JSON handling, data cleaning, and reporting" },
+          { title: "Module 3: Charts, Dashboards & Capstone", info: "Visual storytelling and real-world case study" }
+        ]
+      },
+      {
+        id: 3, title: "SSC, Banking & Competitive Quant Mastery", category: "Govt Exams", level: "All Levels", duration: "14 Weeks", rating: "4.9", students: "3,850+", price: 1499, oldPrice: 2999, instructor: "Rajesh Tiwari", gradient: "linear-gradient(135deg, #7c3aed, #db2777)",
+        desc: "Master arithmetic, ratio-proportion, percentages, time & work, and reasoning shortcuts for faster exam accuracy.",
+        modules: [
+          { title: "Module 1: Percentage, Ratio & Arithmetic Core", info: "Concept clarity + time-saving calculation tricks" },
+          { title: "Module 2: Profit-Loss, SI/CI, Time & Distance", info: "High-frequency exam question patterns" },
+          { title: "Module 3: Mock Drills & Speed Strategy", info: "Timed practice sets and mistake analysis" }
+        ]
+      },
+      {
+        id: 4, title: "Spoken English, Fluency & Interview Prep", category: "Communication", level: "Beginner to Intermediate", duration: "8 Weeks", rating: "4.8", students: "2,150+", price: 1299, oldPrice: 2499, instructor: "Neha Kapoor", gradient: "linear-gradient(135deg, #ea580c, #eab308)",
+        desc: "Speak confidently in daily life, group discussions, and interviews with practical sentence frameworks and vocabulary.",
+        modules: [
+          { title: "Module 1: Daily Conversation & Grammar Fixes", info: "Common mistakes, tenses, and natural phrasing" },
+          { title: "Module 2: Pronunciation & Fluency Drills", info: "Speaking confidence without overthinking" },
+          { title: "Module 3: Mock Interviews & Presentation Skills", info: "Answering common questions clearly and concisely" }
+        ]
+      },
+      {
+        id: 5, title: "UI/UX & Graphic Design Essentials", category: "Creative", level: "Beginner", duration: "8 Weeks", rating: "4.7", students: "1,250+", price: 1599, oldPrice: 2999, instructor: "Kabir Mehta", gradient: "linear-gradient(135deg, #e11d48, #f97316)",
+        desc: "Design clean posters, social media creatives, landing pages, and mobile app screens using strong visual principles.",
+        modules: [
+          { title: "Module 1: Typography, Color & Visual Hierarchy", info: "Spacing, contrast, and clean layout rules" },
+          { title: "Module 2: Brand Identity & Social Creatives", info: "Logos, banners, and campaign assets" },
+          { title: "Module 3: Wireframes & Portfolio Showcase", info: "Designing user flows and presenting your work" }
+        ]
+      },
+      {
+        id: 6, title: "Digital Marketing & Freelance Growth", category: "Communication", level: "All Levels", duration: "6 Weeks", rating: "4.8", students: "1,400+", price: 1399, oldPrice: 2799, instructor: "Saurabh Joshi", gradient: "linear-gradient(135deg, #0d9488, #2563eb)",
+        desc: "Learn SEO basics, content strategy, social growth, and how to land clients or grow an online brand.",
+        modules: [
+          { title: "Module 1: Search & Content Fundamentals", info: "Keywords, on-page basics, and audience research" },
+          { title: "Module 2: Campaign & Conversion Basics", info: "Landing pages, hooks, and analytics tracking" },
+          { title: "Module 3: Client Outreach & Proposals", info: "Packaging services and getting your first clients" }
+        ]
+      }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const COACH_EMAIL = "princegaur110086@gmail.com";
+    const COACH_PHONE_WA = "919315215104";
+    let activeCategory = "All", searchQuery = "", cart = [], discountRate = 0;
+
+    $("year").textContent = new Date().getFullYear();
+    const formatINR = (n) => "₹" + Number(n).toLocaleString("en-IN");
+
+    function showToast(msg) {
+      const toast = $("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function renderCourses() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = courses.filter((c) =>
+        (activeCategory === "All" || c.category === activeCategory) &&
+        (!q || c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || c.instructor.toLowerCase().includes(q) || c.category.toLowerCase().includes(q))
+      );
+
+      $("coursesGrid").innerHTML = filtered.length ? filtered.map((c) => `
+        <article class="course-card">
+          <div class="course-thumb" style="background: ${c.gradient};">
+            <div class="course-thumb-top"><span class="badge">${c.category}</span><span class="badge">${c.duration}</span></div>
+            <span style="font-size:0.82rem; opacity:0.92;">${c.level} • ${c.students} learners</span>
+          </div>
+          <div class="course-body">
+            <div class="course-meta"><span>Prince Coaching</span><span class="rating">★ ${c.rating}</span></div>
+            <h3 class="course-title" onclick="openSyllabus(${c.id})">${c.title}</h3>
+            <p class="course-desc">${c.desc}</p>
+            <div class="course-instructor">Mentor: <strong>${c.instructor}</strong></div>
+            <div class="course-footer">
+              <div class="price-wrap"><span class="price-now">${formatINR(c.price)}</span><span class="price-old">${formatINR(c.oldPrice)}</span></div>
+              <div class="card-btns">
+                <button class="btn btn-outline" style="padding:8px 12px; font-size:0.84rem;" onclick="openSyllabus(${c.id})">Syllabus</button>
+                <button class="btn btn-primary" style="padding:8px 14px; font-size:0.84rem;" onclick="addToCart(${c.id})">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>`).join("") : `
+        <div style="grid-column:1/-1; text-align:center; padding:40px; background:var(--surface); border-radius:var(--radius); border:1px solid var(--border);">
+          <h3 style="margin-bottom:6px;">No matching courses found</h3>
+          <p style="color:var(--text-muted); font-size:0.92rem;">Try another keyword or switch back to All Courses.</p>
+        </div>`;
+    }
+
+    $("categoryTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.cat;
+      renderCourses();
+    });
+
+    $("courseSearch").addEventListener("input", (e) => { searchQuery = e.target.value; renderCourses(); });
+
+    function addToCart(courseId) {
+      const course = courses.find((c) => c.id === courseId);
+      if (!course) return;
+      if (cart.some((item) => item.id === courseId)) {
+        showToast(`"${course.title}" is already in your cart`);
+        return toggleCart(true);
+      }
+      cart.push(course);
+      updateCartUI();
+      const countEl = $("cartCount");
+      countEl.classList.remove("pop");
+      void countEl.offsetWidth;
+      countEl.classList.add("pop");
+      showToast(`Added "${course.title}" to cart`);
+    }
+
+    function removeFromCart(courseId) {
+      cart = cart.filter((item) => item.id !== courseId);
+      updateCartUI();
+    }
+
+    function applyPromo() {
+      const code = $("promoInput").value.trim().toUpperCase(), fb = $("promoFeedback");
+      discountRate = code === "PRINCE20" ? 0.2 : 0;
+      fb.style.color = discountRate ? "var(--success)" : "var(--danger)";
+      fb.textContent = discountRate ? "Promo code PRINCE20 applied — 20% off!" : code ? "Invalid code. Try PRINCE20 for 20% off." : "";
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      $("cartCount").textContent = cart.length;
+      const body = $("cartBody"), footer = $("cartFooter");
+      if (!cart.length) {
+        body.innerHTML = `<div class="cart-empty"><p style="font-weight:700; color:var(--text); margin-bottom:6px;">Your cart is empty</p><p style="font-size:0.88rem;">Browse Prince Coaching courses and add one to get started.</p></div>`;
+        footer.style.display = "none";
+        return;
+      }
+      body.innerHTML = cart.map((item) => `
+        <div class="cart-item">
+          <div><h4>${item.title}</h4><span>${item.category} • ${item.duration}</span><div style="font-weight:700; margin-top:6px;">${formatINR(item.price)}</div></div>
+          <button class="remove-link" onclick="removeFromCart(${item.id})">Remove</button>
+        </div>`).join("");
+      footer.style.display = "block";
+      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+      const discount = Math.round(subtotal * discountRate);
+      const total = subtotal - discount;
+      $("subtotalText").textContent = formatINR(subtotal);
+      $("discountRow").style.display = discount > 0 ? "flex" : "none";
+      if (discount > 0) $("discountText").textContent = "-" + formatINR(discount);
+      $("totalText").textContent = $("checkoutTotal").textContent = formatINR(total);
+    }
+
+    function toggleCart(open) {
+      $("cartDrawer").classList.toggle("open", open);
+      $("backdrop").classList.toggle("open", open);
+    }
+
+    function openSyllabus(courseId) {
+      const c = courses.find((x) => x.id === courseId);
+      if (!c) return;
+      $("sylCategory").textContent = `${c.category} • ${c.duration}`;
+      $("sylTitle").textContent = c.title;
+      $("sylInstructor").textContent = `Instructor: ${c.instructor} • Rating: ★ ${c.rating}`;
+      $("sylDesc").textContent = c.desc;
+      $("sylPrice").textContent = formatINR(c.price);
+      $("sylModules").innerHTML = c.modules.map((m) => `<div class="module-item"><strong>${m.title}</strong><span>${m.info}</span></div>`).join("");
+      $("sylAddBtn").onclick = () => { addToCart(c.id); closeModal("syllabusModal"); toggleCart(true); };
+      openModal("syllabusModal");
+    }
+
+    function openModal(id, statusId) {
+      if (statusId) $(statusId).className = "status-msg";
+      $(id).classList.add("open");
+      $("backdrop").classList.add("open");
+    }
+
+    function openCheckoutModal() {
+      if (!cart.length) return;
+      toggleCart(false);
+      openModal("checkoutModal", "checkoutStatus");
+    }
+
+    function closeModal(id) {
+      $(id).classList.remove("open");
+      if (!$("cartDrawer").classList.contains("open")) $("backdrop").classList.remove("open");
+    }
+
+    function closeAllOverlays() {
+      toggleCart(false);
+      document.querySelectorAll(".modal").forEach((m) => m.classList.remove("open"));
+      $("backdrop").classList.remove("open");
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest(".faq-item");
+      item.classList.toggle("open");
+      btn.querySelector("span:last-child").textContent = item.classList.contains("open") ? "−" : "+";
+    }
+
+    function saveLead(payload) {
+      fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    function showLeadActions(statusEl, message, subject, body) {
+      statusEl.className = "status-msg success";
+      statusEl.replaceChildren();
+      const msgEl = document.createElement("div");
+      msgEl.textContent = message;
+      const actionsEl = document.createElement("div");
+      actionsEl.className = "status-actions";
+      const makeBtn = (text, href, blank) => {
+        const a = document.createElement("a");
+        a.className = "status-action-btn";
+        a.href = href;
+        a.textContent = text;
+        if (blank) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        return a;
+      };
+      actionsEl.append(
+        makeBtn("WhatsApp (9315215104)", `https://wa.me/${COACH_PHONE_WA}?text=${encodeURIComponent(body)}`, true),
+        makeBtn(`Email (${COACH_EMAIL})`, `mailto:${COACH_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`)
+      );
+      statusEl.append(msgEl, actionsEl);
+    }
+
+    function submitInquiry(e) {
+      e.preventDefault();
+      const name = $("inqName").value.trim(), contact = $("inqPhone").value.trim(), course = $("inqCourse").value, goal = $("inqMsg").value.trim();
+      const body = ["New Callback Inquiry — Prince Coaching", `Name: ${name}`, `Phone/Email: ${contact}`, `Course: ${course}`, goal ? `Goal/Question: ${goal}` : ""].filter(Boolean).join("\n");
+      saveLead({ type: "Callback Inquiry", name, contact, selection: course, details: goal });
+      showLeadActions($("inquiryStatus"), `Thanks, ${name}! Send your callback request directly to 9315215104 or ${COACH_EMAIL}:`, `Course Inquiry from ${name} (${course})`, body);
+      e.target.reset();
+    }
+
+    function submitDemo(e) {
+      e.preventDefault();
+      const name = $("demoName").value.trim(), contact = $("demoContact").value.trim(), batch = $("demoBatch").value;
+      const body = ["Free Demo Booking — Prince Coaching", `Name: ${name}`, `Mobile/Email: ${contact}`, `Demo Batch: ${batch}`].join("\n");
+      saveLead({ type: "Free Demo", name, contact, selection: batch, details: "" });
+      showLeadActions($("demoStatus"), `Demo request ready for ${name} (${batch}). Send it directly to 9315215104 or ${COACH_EMAIL}:`, `Free Demo Request from ${name} (${batch})`, body);
+      e.target.reset();
+    }
+
+    function completeOrder(e) {
+      e.preventDefault();
+      const name = $("stuName").value.trim(), email = $("stuEmail").value.trim(), payMethod = $("payMethod").value;
+      const total = $("checkoutTotal").textContent, orderId = "PC-" + Math.floor(100000 + Math.random() * 900000);
+      const coursesList = cart.map((i) => i.title).join(", ");
+      const body = ["New Enrollment — Prince Coaching", `Order ID: ${orderId}`, `Student Name: ${name}`, `Student Email: ${email}`, `Courses: ${coursesList}`, `Amount: ${total}`, `Payment Method: ${payMethod}`].join("\n");
+      saveLead({ type: `Enrollment #${orderId}`, name, contact: email, selection: coursesList, details: `${total} (${payMethod})` });
+      showLeadActions($("checkoutStatus"), `Enrollment confirmed for ${name}! Order #${orderId} (${total}). Forward details to 9315215104 or ${COACH_EMAIL}:`, `Enrollment #${orderId} — ${name}`, body);
+      cart = [];
+      discountRate = 0;
+      $("promoInput").value = $("promoFeedback").textContent = "";
+      updateCartUI();
+      e.target.reset();
+    }
+
+    function toggleMobileMenu(forceOpen) {
+      const nav = $("navLinks"), isOpen = typeof forceOpen === "boolean" ? forceOpen : !nav.classList.contains("open");
+      nav.classList.toggle("open", isOpen);
+      $("mobileMenuBtn").setAttribute("aria-expanded", String(isOpen));
+    }
+
+    document.querySelectorAll("#navLinks a").forEach((a) => a.addEventListener("click", () => toggleMobileMenu(false)));
+    document.addEventListener("click", (e) => {
+      if ($("navLinks").classList.contains("open") && !$("navLinks").contains(e.target) && !$("mobileMenuBtn").contains(e.target)) toggleMobileMenu(false);
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleMobileMenu(false); });
+
+    renderCourses();
+    updateCartUI();
+  </script>
+</body>
+</html>
